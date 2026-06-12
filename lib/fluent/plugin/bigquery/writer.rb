@@ -1,3 +1,5 @@
+require 'google/apis/bigquery_v2'
+
 module Fluent
   module BigQuery
     class Writer
@@ -244,24 +246,10 @@ module Fluent
         end
       end
 
-      def get_auth_from_private_key
-        require 'google/api_client/auth/key_utils'
-        private_key_path = @options[:private_key_path]
-        private_key_passphrase = @options[:private_key_passphrase]
-        email = @options[:email]
-
-        key = Google::APIClient::KeyUtils.load_from_pkcs12(private_key_path, private_key_passphrase)
-        Signet::OAuth2::Client.new(
-          token_credential_uri: "https://accounts.google.com/o/oauth2/token",
-          audience: "https://accounts.google.com/o/oauth2/token",
-          scope: @scope,
-          issuer: email,
-          signing_key: key
-        )
-      end
-
       def get_auth_from_compute_engine
-        Google::Auth::GCECredentials.new
+        # Workaround until https://github.com/googleapis/google-auth-library-ruby/blob/6317f9b3f44a26ffff569ed29a09b929cc2ab45e/lib/googleauth/compute_engine.rb#L88 is removed
+        universe = ENV['GOOGLE_CLOUD_UNIVERSE_DOMAIN'] || 'googleapis.com'
+        Google::Auth::GCECredentials.new(universe_domain: universe)
       end
 
       def get_auth_from_json_key

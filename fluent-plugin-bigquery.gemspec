@@ -23,8 +23,9 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "test-unit"
   spec.add_development_dependency "test-unit-rr"
 
-  spec.add_runtime_dependency "google-api-client", ">= 0.11.0"
-  spec.add_runtime_dependency "googleauth", ">= 0.5.0"
+  spec.add_runtime_dependency "google-apis-core", "~> 1.2"
+  spec.add_runtime_dependency "google-apis-bigquery_v2", "~> 0.102"
+  spec.add_runtime_dependency "googleauth", "~> 1.17.0"
   spec.add_runtime_dependency "multi_json"
   spec.add_runtime_dependency "fluentd", ">= 0.14.0", "< 2"
 end

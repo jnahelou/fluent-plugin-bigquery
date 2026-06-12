@@ -8,7 +8,6 @@ require 'fluent/plugin/bigquery/schema'
 require 'fluent/plugin/bigquery/writer'
 
 require 'multi_json'
-require 'google/apis/bigquery_v2'
 require 'googleauth'
 
 module Fluent
